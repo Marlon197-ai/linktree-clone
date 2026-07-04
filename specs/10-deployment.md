@@ -39,7 +39,15 @@ Die App ist öffentlich live: Code liegt in einem GitHub-Repo, Vercel deployt au
 - Skills: supabase. `gh` CLI für GitHub.
 
 ## Status
-⏳ offen
+✅ 2026-07-04
 
 ## Debrief
-(Wird nach Fertigstellung ausgefüllt.)
+Live unter **https://linktree-clone-blue-ten.vercel.app** (Vercel-Default-Domain, Free Tier). Repo `Marlon197-ai/linktree-clone` (privat), Auto-Deploy über die Vercel-GitHub-App aktiv (Push auf `main` → Prod-Build). Env-Vars (`NEXT_PUBLIC_SUPABASE_URL` + `_ANON_KEY`) in Vercel für Production/Preview/Development gesetzt.
+
+Wichtigste Erkenntnisse:
+- **`vercel git connect` scheitert, solange die Vercel-GitHub-App nicht am Repo installiert ist** — der CLI-Fehler klingt nach Zugriffsproblem, ist aber schlicht die fehlende App-Installation. Reihenfolge: erst `github.com/apps/vercel/installations/new` (Repo freigeben), dann `git connect`. Der erste Prod-Deploy lief davon unabhängig via `vercel deploy --prod --yes`.
+- **`gh` und Vercel-„Continue with GitHub" sind zwei getrennte Logins** — der Vercel-OAuth über GitHub meldet die lokale `gh`-CLI nicht mit an.
+- **„Confirm email" AUS ist Voraussetzung für nutzbaren Sign-Up** — vorher gab jeder echte Sign-Up `429: email rate limit exceeded` (Free-Tier: ~2 Mails/h) und die Bestätigungslinks hätten auf localhost gezeigt. Nach dem Umlegen (`mailer_autoconfirm: true`) live verifiziert: Registrierung → sofort Session → Dashboard, DB-User `confirmed: true`.
+- **`.env.local`** bleibt via `.gitignore` draußen (verifiziert: `git ls-files` zeigt keine `.env*`). `vercel link` hängt eigene OIDC-Vars an `.env.local` an — unkritisch, da ignoriert.
+
+Final: `get_advisors` security = nur globale Leaked-Password-Empfehlung (kein RLS-Loch), performance = leer. Verifizierungs-Test-User `signuptest01` nach dem Test gelöscht. **Offen als Ops-Rest:** lokaler Test-User `testuser@example.com` (per SQL angelegt) existiert noch — vor „echtem" Launch löschen. Custom Domain + Leaked-Password-Schutz bewusst out of scope (MVP).
