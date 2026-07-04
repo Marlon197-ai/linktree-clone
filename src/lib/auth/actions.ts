@@ -110,6 +110,9 @@ export async function signOut(): Promise<void> {
 /** Übersetzt bekannte Supabase-Auth-Fehler in freundliche deutsche Meldungen. */
 function mapSignUpError(message: string): string {
   const lower = message.toLowerCase()
+  if (lower.includes("rate limit")) {
+    return "Gerade sind zu viele Registrierungen unterwegs. Bitte versuch es in ein paar Minuten erneut."
+  }
   if (lower.includes("already registered") || lower.includes("already exists")) {
     return "Für diese E-Mail existiert bereits ein Konto. Bitte melde dich an."
   }
