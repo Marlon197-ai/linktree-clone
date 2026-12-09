@@ -23,6 +23,11 @@
 # misc
 .DS_Store
 *.pem
+
+# Secrets / Umgebungsvariablen — niemals committen
+.env
+.env.*
+!.env.example
 *.backup
 *.bak
 
